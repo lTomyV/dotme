@@ -5,8 +5,12 @@ const year = new Date().getFullYear();
 ---
 <footer class="footer section" id="contact" aria-labelledby="contact-title">
   <div class="desert-bg" aria-hidden="true">
-    <span class="dune"></span>
+    <span class="mountain mountain--far"></span>
+    <span class="mountain mountain--near"></span>
+    <span class="cactus cactus--far cactus--far-left"></span>
+    <span class="cactus cactus--far cactus--far-right"></span>
     <span class="dune dune--back"></span>
+    <span class="dune"></span>
     <span class="cactus"></span>
   </div>
   <div class="container">
@@ -62,31 +66,54 @@ const year = new Date().getFullYear();
     overflow: hidden;
     pointer-events: none;
     color: var(--brown);
-    opacity: 0.07;
+    opacity: 0.09;
+  }
+  .mountain {
+    position: absolute;
+    z-index: 0;
+    bottom: 5.2rem;
+    width: 30%;
+    height: 4.5rem;
+    background: currentColor;
+    clip-path: polygon(0 100%, 20% 38%, 38% 72%, 63% 8%, 100% 100%);
+    opacity: 0.5;
+  }
+  .mountain--far {
+    right: 34%;
+    height: 3.8rem;
+    opacity: 0.35;
+    transform: scale(0.82);
+    transform-origin: bottom right;
+  }
+  .mountain--near {
+    right: 4%;
   }
   .dune {
     position: absolute;
-    bottom: -7.5rem;
+    z-index: 2;
+    bottom: -4.2rem;
     left: -8%;
     width: 80%;
-    height: 12rem;
+    height: 11rem;
     border-radius: 50% 50% 0 0 / 100% 100% 0 0;
     background: currentColor;
     transform: rotate(-4deg);
   }
   .dune--back {
+    z-index: 1;
     left: auto;
     right: -12%;
-    bottom: -6.5rem;
+    bottom: -3.6rem;
     width: 72%;
-    height: 10rem;
-    opacity: 0.7;
+    height: 9rem;
+    opacity: 0.65;
     transform: rotate(5deg);
   }
   .cactus {
     position: absolute;
+    z-index: 3;
     right: 9%;
-    bottom: 1.4rem;
+    bottom: 3.1rem;
     width: 0.9rem;
     height: 4.3rem;
     border-radius: 999px;
@@ -113,6 +140,21 @@ const year = new Date().getFullYear();
     height: 1.4rem;
     border-right: 0.32rem solid currentColor;
     border-bottom-right-radius: 0.55rem;
+  }
+  .cactus--far {
+    z-index: 1;
+    transform: scale(0.45) rotate(-3deg);
+    transform-origin: bottom right;
+    opacity: 0.55;
+  }
+  .cactus--far-left {
+    right: 42%;
+    bottom: 3.4rem;
+  }
+  .cactus--far-right {
+    right: 25%;
+    bottom: 3rem;
+    transform: scale(0.35) rotate(4deg);
   }
   .footer .container { position: relative; z-index: 1; }
   .footer-grid {
