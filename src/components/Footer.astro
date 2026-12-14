@@ -4,6 +4,15 @@ const p = profile.es;
 const year = new Date().getFullYear();
 ---
 <footer class="footer section" id="contact" aria-labelledby="contact-title">
+  <div class="section-bg" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice">
+      <g fill="none" stroke="#2A1F1A" stroke-width="0.9">
+        <path d="M-20 120C140 90 260 140 420 115C590 88 720 140 890 110C1040 86 1130 110 1240 95" opacity="0.05"/>
+        <path d="M-20 240C160 210 290 260 450 230C640 198 760 260 930 230C1070 205 1140 225 1240 215" opacity="0.045"/>
+        <path d="M-20 340C160 315 300 360 470 335C660 305 790 355 950 330C1080 310 1140 325 1240 320" opacity="0.04"/>
+      </g>
+    </svg>
+  </div>
   <div class="container">
     <p class="section-label">04 / <span data-i18n="ui.sectionContact">{p.ui.sectionContact}</span></p>
     <div class="footer-grid">
@@ -49,7 +58,11 @@ const year = new Date().getFullYear();
   .footer {
     padding-bottom: 2.5rem;
     background: linear-gradient(180deg, #E7DDD1 0%, #E2D7C9 100%);
+    overflow: hidden;
   }
+  .section-bg { position: absolute; inset: 0; pointer-events: none; }
+  .section-bg svg { width: 100%; height: 100%; display: block; }
+  .footer .container { position: relative; z-index: 1; }
   .footer-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
