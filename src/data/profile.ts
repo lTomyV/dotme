@@ -125,7 +125,7 @@ export const profile: Record<Locale, Profile> = {
       {
         org: 'Universidad Adventista del Plata',
         role: 'Ayudante de Cátedra — Redes y Telecomunicaciones II',
-        period: '2025',
+        period: 'Ago 2026 - Presente',
         location: 'Entre Ríos, Argentina',
         bullets: [
           'Laboratorios de switching, routing, subredes/VLANs, configuración de equipos y diagnóstico de fallas.'
@@ -298,7 +298,7 @@ export const profile: Record<Locale, Profile> = {
       {
         org: 'Universidad Adventista del Plata',
         role: 'Teaching Assistant — Networks and Telecommunications II',
-        period: '2025',
+        period: 'Ago 2026 - Present',
         location: 'Entre Ríos, Argentina',
         bullets: [
           'Hands-on labs for switching, routing, subnetting/VLANs, equipment configuration, and fault diagnosis.'
