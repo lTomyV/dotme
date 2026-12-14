@@ -1,0 +1,154 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Highlights from '../components/Highlights.astro';
+import Experience from '../components/Experience.astro';
+import Skills from '../components/Skills.astro';
+import Education from '../components/Education.astro';
+import Footer from '../components/Footer.astro';
+import { profile } from '../data/profile';
+
+const p = profile.es;
+const title = `${p.meta.name} — ${p.hero.role}`;
+const description =
+  'Ingeniero IT/OT para minería y Oil & Gas. Infraestructura crítica, redes industriales, telecomunicaciones y sistemas en producción. Disponible para roster y viajes a sitio.';
+---
+<BaseLayout title={title} description={description} lang="es">
+  <Hero />
+  <main>
+    <Highlights />
+    <Experience />
+    <Skills />
+    <Education />
+  </main>
+  <Footer />
+</BaseLayout>
+
+<script>
+  import { profile } from '../data/profile';
+  type Locale = 'es' | 'en';
+
+  function getByPath(obj: unknown, path: string): unknown {
+    return path.split('.').reduce<unknown>((acc, key) => {
+      if (acc && typeof acc === 'object' && key in (acc as Record<string, unknown>)) {
+        return (acc as Record<string, unknown>)[key];
+      }
+      return undefined;
+    }, obj);
+  }
+
+  function resolveLocale(): Locale {
+    try {
+      const saved = localStorage.getItem('lang');
+      if (saved === 'es' || saved === 'en') return saved;
+    } catch {
+      /* ignore */
+    }
+    const nav = (navigator.language || '').toLowerCase();
+    return nav.startsWith('en') ? 'en' : 'es';
+  }
+
+  function applyLocale(locale: Locale) {
+    const data = profile[locale];
+    document.documentElement.lang = locale;
+
+    document.querySelectorAll<HTMLElement>('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      if (!key) return;
+      const value = getByPath(data, key);
+      if (typeof value === 'string') el.textContent = value;
+    });
+
+    document.querySelectorAll<HTMLElement>('[data-i18n-alt]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-alt');
+      if (!key) return;
+      const value = getByPath(data, key);
+      if (typeof value === 'string') el.setAttribute('alt', value);
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('[data-lang]').forEach((btn) => {
+      const active = btn.getAttribute('data-lang') === locale;
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('[data-copy-email]').forEach((btn) => {
+      const span = btn.querySelector('[data-i18n="hero.ctaEmail"]');
+      if (span) span.textContent = data.hero.ctaEmail;
+      btn.dataset.copiedLabel = data.hero.copied;
+      btn.dataset.copyLabel = data.hero.ctaEmail;
+      const timeoutId = btn.dataset.copyTimeout;
+      if (timeoutId) {
+        window.clearTimeout(Number(timeoutId));
+        delete btn.dataset.copyTimeout;
+      }
+    });
+  }
+
+  function setLocale(locale: Locale) {
+    try {
+      localStorage.setItem('lang', locale);
+    } catch {
+      /* ignore */
+    }
+    applyLocale(locale);
+  }
+
+  async function copyEmail(btn: HTMLButtonElement) {
+    const email = btn.dataset.email || profile.es.contact.email;
+    let ok = false;
+    try {
+      await navigator.clipboard.writeText(email);
+      ok = true;
+    } catch {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = email;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch {
+        ok = false;
+      }
+    }
+    const span = btn.querySelector('[data-i18n="hero.ctaEmail"]');
+    const copied = btn.dataset.copiedLabel || 'Copiado';
+    const original = btn.dataset.copyLabel || 'Copiar email';
+    const existing = btn.dataset.copyTimeout;
+    if (existing) {
+      window.clearTimeout(Number(existing));
+    }
+    if (span) span.textContent = ok ? copied : email;
+    const timeoutId = window.setTimeout(() => {
+      if (span) span.textContent = btn.dataset.copyLabel || original;
+      delete btn.dataset.copyTimeout;
+    }, 1800);
+    btn.dataset.copyTimeout = String(timeoutId);
+    // On failure: email remains visible as feedback; no forced navigation.
+  }
+
+  function init() {
+    const locale = resolveLocale();
+    applyLocale(locale);
+
+    document.querySelectorAll<HTMLButtonElement>('[data-lang]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const lang = btn.getAttribute('data-lang');
+        if (lang === 'es' || lang === 'en') setLocale(lang);
+      });
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('[data-copy-email]').forEach((btn) => {
+      btn.addEventListener('click', () => void copyEmail(btn));
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+</script>

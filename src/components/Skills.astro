@@ -1,0 +1,110 @@
+---
+import { profile } from '../data/profile';
+const p = profile.es;
+---
+<section class="section section-skills" id="skills" aria-labelledby="skills-title">
+  <div class="skills-bg" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+          <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#2F4F4F" stroke-width="0.7" opacity="0.13"/>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#grid)" />
+      <g fill="none" stroke="#6B3F2A" stroke-width="1">
+        <path d="M0 420 C180 380 260 460 420 430 C580 400 650 320 820 340 C980 360 1080 300 1200 320" opacity="0.12"/>
+        <path d="M0 470 C180 430 260 510 420 480 C580 450 650 370 820 390 C980 410 1080 350 1200 370" opacity="0.09"/>
+        <path d="M0 520 C180 480 260 560 420 530 C580 500 650 430 820 450 C980 470 1080 420 1200 440" opacity="0.07"/>
+      </g>
+      <g fill="#2F4F4F" opacity="0.07">
+        <circle cx="240" cy="430" r="2"/><circle cx="420" cy="480" r="2"/><circle cx="820" cy="390" r="2"/><circle cx="1020" cy="360" r="2"/>
+      </g>
+    </svg>
+  </div>
+  <div class="container skills-inner">
+    <p class="section-label">02 / <span data-i18n="ui.sectionSkills">{p.ui.sectionSkills}</span></p>
+    <h2 class="section-title" id="skills-title" data-i18n="ui.sectionSkills">{p.ui.sectionSkills}</h2>
+
+    <div class="skills-grid">
+      {p.skills.map((group, i) => (
+        <div class="skill-group">
+          <h3 class="skill-title" data-i18n={`skills.${i}.title`}>{group.title}</h3>
+          <ul class="skill-list">
+            {group.items.map((item, j) => (
+              <li data-i18n={`skills.${i}.items.${j}`}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-skills {
+    background: #EAE1D6;
+    overflow: hidden;
+  }
+  .skills-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .skills-bg svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .skills-inner {
+    position: relative;
+    z-index: 1;
+  }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem;
+  }
+  .skill-group {
+    padding-top: 0.25rem;
+  }
+  .skill-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(107, 63, 42, 0.25);
+  }
+  .skill-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+  .skill-list li {
+    position: relative;
+    padding-left: 0.9rem;
+    font-size: 0.92rem;
+    color: #4a3e36;
+    line-height: 1.6;
+  }
+  .skill-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.72em;
+    width: 0.28rem;
+    height: 0.28rem;
+    border-radius: 50%;
+    background: var(--slate);
+    opacity: 0.8;
+  }
+  @media (max-width: 900px) {
+    .skills-grid {
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+  }
+</style>

@@ -1,0 +1,167 @@
+---
+import { profile } from '../data/profile';
+const p = profile.es;
+---
+<section class="section" id="education" aria-labelledby="education-title">
+  <div class="container">
+    <p class="section-label">03 / <span data-i18n="ui.sectionEducation">{p.ui.sectionEducation}</span></p>
+    <h2 class="section-title" id="education-title" data-i18n="ui.sectionEducation">{p.ui.sectionEducation}</h2>
+
+    <div class="edu-grid">
+      <div class="edu-block">
+        <h3 class="block-title" data-i18n="ui.educationLabel">{p.ui.educationLabel}</h3>
+        <div class="edu-list">
+          {p.education.map((item, i) => (
+            <article class="edu-item">
+              <p class="edu-period" data-i18n={`education.${i}.period`}>{item.period}</p>
+              <h4 class="edu-title" data-i18n={`education.${i}.title`}>{item.title}</h4>
+              <p class="edu-org" data-i18n={`education.${i}.org`}>{item.org}</p>
+              <p class="edu-note" data-i18n={`education.${i}.note`}>{item.note}</p>
+            </article>
+          ))}
+        </div>
+
+        <h3 class="block-title block-title-spaced" data-i18n="ui.certificationsLabel">{p.ui.certificationsLabel}</h3>
+        <div class="edu-list">
+          {p.certifications.map((item, i) => (
+            <article class="edu-item">
+              <p class="edu-period" data-i18n={`certifications.${i}.period`}>{item.period}</p>
+              <h4 class="edu-title" data-i18n={`certifications.${i}.title`}>{item.title}</h4>
+              <p class="edu-org" data-i18n={`certifications.${i}.issuer`}>{item.issuer}</p>
+              {item.url && (
+                <a class="cert-link" href={item.url} target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="ui.verifyCredential">Ver credencial</span> ↗
+                </a>
+              )}
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <div class="edu-block">
+        <div class="clearance-card">
+          <p class="clearance-kicker" data-i18n="ui.clearancesLabel">{p.ui.clearancesLabel}</p>
+          <h3 class="clearance-title" data-i18n="clearances.title">{p.clearances.title}</h3>
+          <ul class="clearance-list">
+            {p.clearances.items.map((item, i) => (
+              <li data-i18n={`clearances.items.${i}`}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .edu-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: 2.5rem;
+    align-items: start;
+  }
+  .block-title {
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--brown);
+    margin-bottom: 1rem;
+  }
+  .block-title-spaced {
+    margin-top: 2rem;
+  }
+  .edu-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+  .edu-item {
+    padding-left: 1rem;
+    border-left: 2px solid rgba(107, 63, 42, 0.2);
+  }
+  .edu-item:first-child {
+    border-left-color: var(--accent);
+  }
+  .edu-period {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #6a5d53;
+    margin-bottom: 0.25rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .edu-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.15rem;
+    line-height: 1.4;
+  }
+  .edu-org {
+    font-size: 0.9rem;
+    color: #5b4b40;
+  }
+  .edu-note {
+    font-size: 0.86rem;
+    color: #6a5d53;
+    margin-top: 0.25rem;
+  }
+  .cert-link {
+    display: inline-block;
+    margin-top: 0.4rem;
+    font-size: 0.84rem;
+    color: var(--accent);
+  }
+  .clearance-card {
+    background: rgba(107, 63, 42, 0.05);
+    border: 1px solid var(--line);
+    border-radius: 0.8rem;
+    padding: 1.5rem;
+  }
+  .clearance-kicker {
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin-bottom: 0.5rem;
+  }
+  .clearance-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 1rem;
+  }
+  .clearance-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .clearance-list li {
+    position: relative;
+    padding-left: 1rem;
+    font-size: 0.92rem;
+    color: #4a3e36;
+    line-height: 1.65;
+  }
+  .clearance-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.72em;
+    width: 0.32rem;
+    height: 0.32rem;
+    border-radius: 50%;
+    background: var(--slate);
+  }
+  @media (max-width: 860px) {
+    .edu-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+</style>

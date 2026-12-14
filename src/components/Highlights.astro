@@ -1,0 +1,93 @@
+---
+import { profile } from '../data/profile';
+const p = profile.es;
+---
+<section class="highlights" aria-label={p.ui.highlightsLabel}>
+  <div class="highlights-bg" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" preserveAspectRatio="none">
+      <g fill="none" stroke="#6B3F2A" stroke-width="1">
+        <path d="M-20 210C120 170 180 120 320 130C460 140 520 220 660 200C800 180 860 90 1000 100C1110 108 1160 150 1240 140" opacity="0.16"/>
+        <path d="M-20 170C130 140 200 90 340 95C480 100 540 170 680 155C820 140 880 60 1020 70C1120 78 1170 120 1240 110" opacity="0.13"/>
+        <path d="M-20 130C140 110 220 65 360 70C500 75 560 130 700 120C840 110 900 40 1040 48C1130 54 1180 90 1240 82" opacity="0.1"/>
+        <path d="M-20 90C150 78 240 45 380 52C520 58 580 95 720 88C860 80 930 28 1060 34C1140 38 1190 62 1240 58" opacity="0.08"/>
+        <path d="M-20 245C110 225 210 190 350 195C500 200 560 250 700 235C840 220 900 170 1040 175C1140 180 1180 205 1240 198" opacity="0.08"/>
+      </g>
+    </svg>
+  </div>
+  <div class="container">
+    <div class="highlights-grid">
+      {p.highlights.map((item, i) => (
+        <div class="highlight">
+          <p class="highlight-value" data-i18n={`highlights.${i}.value`}>{item.value}</p>
+          <p class="highlight-label" data-i18n={`highlights.${i}.label`}>{item.label}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .highlights {
+    position: relative;
+    padding: 1.75rem 0 2.25rem;
+    border-bottom: 1px solid var(--line);
+    background: linear-gradient(180deg, #EFE7DB 0%, #F3EAE0 100%);
+    overflow: hidden;
+  }
+  .highlights-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    color: var(--brown);
+  }
+  .highlights-bg svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .highlights .container {
+    position: relative;
+    z-index: 1;
+  }
+  .highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+  .highlight {
+    padding: 0.5rem 0;
+  }
+  .highlight-value {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    margin-bottom: 0.25rem;
+  }
+  .highlight-label {
+    font-size: 0.86rem;
+    color: #5b4b40;
+    line-height: 1.5;
+    max-width: 18rem;
+  }
+  @media (max-width: 900px) {
+    .highlights-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem 1.5rem;
+    }
+  }
+  @media (max-width: 520px) {
+    .highlights-grid {
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+    .highlight {
+      padding: 0.65rem 0;
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .highlight:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+  }
+</style>

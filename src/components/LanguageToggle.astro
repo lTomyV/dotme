@@ -1,0 +1,40 @@
+---
+interface Props {
+  current?: 'es' | 'en';
+}
+const { current = 'es' } = Astro.props;
+---
+<div class="lang-toggle" data-lang-toggle aria-label="Idioma / Language">
+  <button type="button" class="lang-btn" data-lang="es" aria-pressed={current === 'es'}>ES</button>
+  <span class="lang-sep" aria-hidden="true">/</span>
+  <button type="button" class="lang-btn" data-lang="en" aria-pressed={current === 'en'}>EN</button>
+</div>
+
+<style>
+  .lang-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--brown);
+  }
+  .lang-btn {
+    padding: 0.2rem 0.1rem;
+    border-bottom: 1.5px solid transparent;
+    color: #7a6a5f;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+  .lang-btn:hover {
+    color: var(--ink);
+  }
+  .lang-btn[aria-pressed='true'] {
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+  }
+  .lang-sep {
+    color: #a8998d;
+    user-select: none;
+  }
+</style>
