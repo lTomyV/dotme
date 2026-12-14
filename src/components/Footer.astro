@@ -4,14 +4,10 @@ const p = profile.es;
 const year = new Date().getFullYear();
 ---
 <footer class="footer section" id="contact" aria-labelledby="contact-title">
-  <div class="section-bg" aria-hidden="true">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice">
-      <g fill="none" stroke="#2A1F1A" stroke-width="0.9">
-        <path d="M-20 120C140 90 260 140 420 115C590 88 720 140 890 110C1040 86 1130 110 1240 95" opacity="0.05"/>
-        <path d="M-20 240C160 210 290 260 450 230C640 198 760 260 930 230C1070 205 1140 225 1240 215" opacity="0.045"/>
-        <path d="M-20 340C160 315 300 360 470 335C660 305 790 355 950 330C1080 310 1140 325 1240 320" opacity="0.04"/>
-      </g>
-    </svg>
+  <div class="desert-bg" aria-hidden="true">
+    <span class="dune"></span>
+    <span class="dune dune--back"></span>
+    <span class="cactus"></span>
   </div>
   <div class="container">
     <p class="section-label">04 / <span data-i18n="ui.sectionContact">{p.ui.sectionContact}</span></p>
@@ -60,8 +56,64 @@ const year = new Date().getFullYear();
     background: linear-gradient(180deg, #E7DDD1 0%, #E2D7C9 100%);
     overflow: hidden;
   }
-  .section-bg { position: absolute; inset: 0; pointer-events: none; }
-  .section-bg svg { width: 100%; height: 100%; display: block; }
+  .desert-bg {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    color: var(--brown);
+    opacity: 0.07;
+  }
+  .dune {
+    position: absolute;
+    bottom: -7.5rem;
+    left: -8%;
+    width: 80%;
+    height: 12rem;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    background: currentColor;
+    transform: rotate(-4deg);
+  }
+  .dune--back {
+    left: auto;
+    right: -12%;
+    bottom: -6.5rem;
+    width: 72%;
+    height: 10rem;
+    opacity: 0.7;
+    transform: rotate(5deg);
+  }
+  .cactus {
+    position: absolute;
+    right: 9%;
+    bottom: 1.4rem;
+    width: 0.9rem;
+    height: 4.3rem;
+    border-radius: 999px;
+    background: currentColor;
+    transform: rotate(2deg);
+  }
+  .cactus::before,
+  .cactus::after {
+    content: '';
+    position: absolute;
+    width: 0.9rem;
+    height: 1.6rem;
+    border-bottom: 0.32rem solid currentColor;
+  }
+  .cactus::before {
+    left: -0.85rem;
+    top: 1.2rem;
+    border-left: 0.32rem solid currentColor;
+    border-bottom-left-radius: 0.55rem;
+  }
+  .cactus::after {
+    right: -0.85rem;
+    top: 2rem;
+    height: 1.4rem;
+    border-right: 0.32rem solid currentColor;
+    border-bottom-right-radius: 0.55rem;
+  }
   .footer .container { position: relative; z-index: 1; }
   .footer-grid {
     display: grid;
