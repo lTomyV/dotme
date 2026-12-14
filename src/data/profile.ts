@@ -112,17 +112,6 @@ export const profile: Record<Locale, Profile> = {
     ],
     experience: [
       {
-        org: 'Sanatorio Adventista del Plata',
-        role: 'Ingeniero de Infraestructura IT y Sistemas (Práctica Profesional Supervisada, 400 hs)',
-        period: 'Dic 2025 – Abr 2026',
-        location: 'Entorno hospitalario de misión crítica 24/7',
-        bullets: [
-          'Infraestructura física de red: cableado estructurado, switches, patch panels y diagnóstico Tier-3.',
-          'USMA: plataforma Docker para orquestación de red e identidades; integración con Active Directory (LDAPS), sistemas internos y telemetría Fortinet vía REST API.',
-          'Entornos aislados y tolerantes a fallos, con continuidad operativa 24/7.'
-        ]
-      },
-      {
         org: 'Universidad Adventista del Plata',
         role: 'Ayudante de Cátedra — Redes y Telecomunicaciones II',
         period: 'Ago 2026 - Presente',
@@ -142,7 +131,18 @@ export const profile: Record<Locale, Profile> = {
         ]
       },
       {
-        org: 'ElOrigen Company',
+        org: 'Sanatorio Adventista del Plata',
+        role: 'Ingeniero de Infraestructura IT y Sistemas (Práctica Profesional Supervisada, 400 hs)',
+        period: 'Dic 2025 – Abr 2026',
+        location: 'Entorno hospitalario de misión crítica 24/7',
+        bullets: [
+          'Infraestructura física de red: cableado estructurado, switches, patch panels y diagnóstico Tier-3.',
+          'USMA: plataforma Docker para orquestación de red e identidades; integración con Active Directory (LDAPS), sistemas internos y telemetría Fortinet vía REST API.',
+          'Entornos aislados y tolerantes a fallos, con continuidad operativa 24/7.'
+        ]
+      },
+      {
+        org: 'Origen Network',
         role: 'Administrador de Sistemas e Infraestructura',
         period: 'Nov 2024 – Jun 2025',
         location: 'España (remoto)',
@@ -285,17 +285,6 @@ export const profile: Record<Locale, Profile> = {
     ],
     experience: [
       {
-        org: 'Sanatorio Adventista del Plata',
-        role: 'IT Infrastructure & Systems Engineer (Supervised Professional Practice, 400 hs)',
-        period: 'Dec 2025 – Apr 2026',
-        location: '24/7 mission-critical hospital environment',
-        bullets: [
-          'Physical network infrastructure: structured cabling, switches, patch panels, and Tier-3 diagnostics.',
-          'USMA: Docker platform for network and identity orchestration; integrated Active Directory (LDAPS), internal systems, and Fortinet telemetry via REST API.',
-          'Isolated, fault-tolerant environments ensuring 24/7 operational continuity.'
-        ]
-      },
-      {
         org: 'Universidad Adventista del Plata',
         role: 'Teaching Assistant — Networks and Telecommunications II',
         period: 'Ago 2026 - Present',
@@ -315,7 +304,18 @@ export const profile: Record<Locale, Profile> = {
         ]
       },
       {
-        org: 'ElOrigen Company',
+        org: 'Sanatorio Adventista del Plata',
+        role: 'IT Infrastructure & Systems Engineer (Supervised Professional Practice, 400 hs)',
+        period: 'Dec 2025 – Apr 2026',
+        location: '24/7 mission-critical hospital environment',
+        bullets: [
+          'Physical network infrastructure: structured cabling, switches, patch panels, and Tier-3 diagnostics.',
+          'USMA: Docker platform for network and identity orchestration; integrated Active Directory (LDAPS), internal systems, and Fortinet telemetry via REST API.',
+          'Isolated, fault-tolerant environments ensuring 24/7 operational continuity.'
+        ]
+      },
+      {
+        org: 'Origen Network',
         role: 'Systems & Infrastructure Administrator',
         period: 'Nov 2024 – Jun 2025',
         location: 'Spain (remote)',
