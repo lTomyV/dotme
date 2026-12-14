@@ -100,7 +100,7 @@ Single page (`index.astro`) with sections in this order:
 3. **Inmosimple** (inmosimple.com.ar) — Ingeniero de Infraestructura y Sistemas · Feb 2026 – Presente · SaaS B2B2C.
    - Infraestructura Linux productiva con Docker y Nginx; aislamiento, SSL automatizado, alta disponibilidad.
    - Pipelines de datos asíncronos (reintentos, idempotencia, monitoreo) y CI/CD.
-4. **ElOrigen Company** (España, remoto) — Administrador de Sistemas e Infraestructura · Nov 2024 – Jun 2025.
+4. **Origen Network** (España, remoto) — Administrador de Sistemas e Infraestructura · Nov 2024 – Jun 2025.
    - Windows Server alta concurrencia: 250+ CCU, 600+ DAU, baja latencia.
    - Triage/RCA de incidentes en vivo, sync de estado en tiempo real, tuning CPU/memoria, administración MySQL/PostgreSQL.
 5. **Fiverr** (EE. UU., Canadá, Europa, remoto) — Ingeniero de Sistemas y Automatización · Jun 2021 – May 2025.
