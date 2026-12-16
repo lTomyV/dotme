@@ -66,6 +66,13 @@ const description =
       if (typeof value === 'string') el.setAttribute('alt', value);
     });
 
+    document.querySelectorAll<HTMLElement>('[data-i18n-aria-label]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-aria-label');
+      if (!key) return;
+      const value = getByPath(data, key);
+      if (typeof value === 'string') el.setAttribute('aria-label', value);
+    });
+
     document.querySelectorAll<HTMLButtonElement>('[data-lang]').forEach((btn) => {
       const active = btn.getAttribute('data-lang') === locale;
       btn.setAttribute('aria-pressed', active ? 'true' : 'false');

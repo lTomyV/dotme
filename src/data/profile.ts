@@ -32,6 +32,12 @@ export interface CertificationItem {
   url?: string;
 }
 
+export interface CvOption {
+  label: string;
+  path: string;
+  primary?: boolean;
+}
+
 export interface Profile {
   meta: {
     name: string;
@@ -63,6 +69,7 @@ export interface Profile {
     linkedin: string;
     credly: string;
     cvPath: string;
+    cvs: CvOption[];
   };
   ui: {
     navExperience: string;
@@ -84,6 +91,8 @@ export interface Profile {
     verifyCredential: string;
     languageLabel: string;
     footerNote: string;
+    cvMenuLabel: string;
+    cvPrimaryBadge: string;
   };
 }
 
@@ -237,7 +246,15 @@ export const profile: Record<Locale, Profile> = {
       github: 'https://github.com/ltomyv',
       linkedin: 'https://linkedin.com/in/tomasvogel',
       credly: 'https://www.credly.com/badges/f77b3d45-dad1-43ae-a338-26b139567bb3',
-      cvPath: '/Tomas_Vogel_CV_ITOT.pdf'
+      cvPath: '/Tomas_Vogel_CV_ITOT.pdf',
+      cvs: [
+        { label: 'IT/OT & Telecomunicaciones Industriales', path: '/Tomas_Vogel_CV_ITOT.pdf', primary: true },
+        { label: 'Backend Software Engineer', path: '/Tomas_Vogel_CV_Backend.pdf' },
+        { label: 'Full Stack Software Engineer', path: '/Tomas_Vogel_CV_FullStack.pdf' },
+        { label: 'BI / Data Analyst', path: '/Tomas_Vogel_CV_BI_Data_Analyst.pdf' },
+        { label: 'Infrastructure / Systems Engineer', path: '/Tomas_Vogel_CV_Infrastructure_Systems.pdf' },
+        { label: 'DevOps / Infrastructure', path: '/Tomas_Vogel_CV_DevOps_Infrastructure.pdf' }
+      ]
     },
     ui: {
       navExperience: 'Experiencia',
@@ -258,7 +275,9 @@ export const profile: Record<Locale, Profile> = {
       copied: 'Email copiado',
       verifyCredential: 'Ver credencial',
       languageLabel: 'Idioma',
-      footerNote: 'IT/OT · Infraestructura crítica · Telecomunicaciones industriales'
+      footerNote: 'IT/OT · Infraestructura crítica · Telecomunicaciones industriales',
+      cvMenuLabel: 'Elegí una versión',
+      cvPrimaryBadge: 'Principal'
     }
   },
   en: {
@@ -410,7 +429,15 @@ export const profile: Record<Locale, Profile> = {
       github: 'https://github.com/ltomyv',
       linkedin: 'https://linkedin.com/in/tomasvogel',
       credly: 'https://www.credly.com/badges/f77b3d45-dad1-43ae-a338-26b139567bb3',
-      cvPath: '/Tomas_Vogel_CV_ITOT.pdf'
+      cvPath: '/Tomas_Vogel_CV_ITOT.pdf',
+      cvs: [
+        { label: 'IT/OT & Industrial Telecommunications', path: '/Tomas_Vogel_CV_ITOT.pdf', primary: true },
+        { label: 'Backend Software Engineer', path: '/Tomas_Vogel_CV_Backend.pdf' },
+        { label: 'Full Stack Software Engineer', path: '/Tomas_Vogel_CV_FullStack.pdf' },
+        { label: 'BI / Data Analyst', path: '/Tomas_Vogel_CV_BI_Data_Analyst.pdf' },
+        { label: 'Infrastructure / Systems Engineer', path: '/Tomas_Vogel_CV_Infrastructure_Systems.pdf' },
+        { label: 'DevOps / Infrastructure', path: '/Tomas_Vogel_CV_DevOps_Infrastructure.pdf' }
+      ]
     },
     ui: {
       navExperience: 'Experience',
@@ -431,7 +458,9 @@ export const profile: Record<Locale, Profile> = {
       copied: 'Email copied',
       verifyCredential: 'View credential',
       languageLabel: 'Language',
-      footerNote: 'IT/OT · Critical infrastructure · Industrial telecommunications'
+      footerNote: 'IT/OT · Critical infrastructure · Industrial telecommunications',
+      cvMenuLabel: 'Choose a version',
+      cvPrimaryBadge: 'Primary'
     }
   }
 };

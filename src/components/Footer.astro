@@ -1,5 +1,6 @@
 ---
 import { profile } from '../data/profile';
+import CvDropdown from './CvDropdown.astro';
 const p = profile.es;
 const year = new Date().getFullYear();
 ---
@@ -23,7 +24,7 @@ const year = new Date().getFullYear();
           <button type="button" class="btn btn-primary" data-copy-email data-email={p.contact.email}>
             <span data-i18n="hero.ctaEmail">{p.hero.ctaEmail}</span>
           </button>
-          <a class="btn btn-secondary" href={p.contact.cvPath} download data-i18n="hero.ctaCv">{p.hero.ctaCv}</a>
+          <CvDropdown variant="secondary" drop="up" />
         </div>
       </div>
 
@@ -58,7 +59,6 @@ const year = new Date().getFullYear();
   .footer {
     padding-bottom: 2.5rem;
     background: linear-gradient(180deg, #E7DDD1 0%, #E2D7C9 100%);
-    overflow: hidden;
   }
   .desert-bg {
     position: absolute;

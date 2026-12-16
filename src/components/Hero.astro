@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import pp from '../assets/pp.jpeg';
 import { profile } from '../data/profile';
+import CvDropdown from './CvDropdown.astro';
 import LanguageToggle from './LanguageToggle.astro';
 import MountainBackdrop from './MountainBackdrop.astro';
 
@@ -35,9 +36,7 @@ const p = profile.es;
       <p class="hero-availability muted" data-i18n="meta.availabilityLine">{p.meta.availabilityLine}</p>
 
       <div class="hero-actions">
-        <a class="btn btn-primary" href={p.contact.cvPath} download data-i18n="hero.ctaCv">
-          {p.hero.ctaCv}
-        </a>
+        <CvDropdown variant="primary" />
         <button type="button" class="btn btn-secondary" data-copy-email data-email={p.contact.email}>
           <span data-i18n="hero.ctaEmail">{p.hero.ctaEmail}</span>
         </button>
@@ -85,7 +84,6 @@ const p = profile.es;
   .hero {
     position: relative;
     padding-top: 1.25rem;
-    overflow: hidden;
     background: linear-gradient(180deg, #F3E9DF 0%, #F6F0E8 60%, #F3E9DF 100%);
   }
   .hero-top {
@@ -292,6 +290,7 @@ const p = profile.es;
     position: relative;
     z-index: 1;
     margin-top: -1rem;
+    overflow-x: clip;
   }
 
   @media (max-width: 860px) {

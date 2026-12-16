@@ -1,0 +1,331 @@
+---
+import { profile } from '../data/profile';
+
+interface Props {
+  variant?: 'primary' | 'secondary';
+  align?: 'left' | 'right';
+  drop?: 'down' | 'up';
+}
+
+const { variant = 'primary', align = 'left', drop = 'down' } = Astro.props;
+const p = profile.es;
+const cvs = p.contact.cvs;
+---
+<div class:list={['cv-dropdown', `cv-dropdown--${variant}`, `cv-dropdown--${align}`, `cv-dropdown--${drop}`]} data-cv-dropdown>
+  <button
+    type="button"
+    class:list={['btn', `btn-${variant}`, 'cv-trigger']}
+    aria-haspopup="menu"
+    aria-expanded="false"
+    data-cv-trigger
+  >
+    <span class="cv-trigger-label" data-i18n="hero.ctaCv">{p.hero.ctaCv}</span>
+    <svg class="cv-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+  <div class="cv-menu" role="menu" aria-label={p.ui.cvMenuLabel} data-i18n-aria-label="ui.cvMenuLabel" data-cv-menu>
+    <p class="cv-menu-label" data-i18n="ui.cvMenuLabel">{p.ui.cvMenuLabel}</p>
+    <div class="cv-menu-items">
+      {cvs.map((cv, i) => (
+        <a
+          role="menuitem"
+          class:list={['cv-item', { 'is-primary': cv.primary }]}
+          href={cv.path}
+          download
+          data-cv-item
+          tabindex="-1"
+        >
+          <span class="cv-item-main">
+            <span class="cv-item-name" data-i18n={`contact.cvs.${i}.label`}>{cv.label}</span>
+            {cv.primary && <span class="cv-badge" data-i18n="ui.cvPrimaryBadge">{p.ui.cvPrimaryBadge}</span>}
+          </span>
+          <svg class="cv-item-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3v12m0 0 4-4m-4 4-4-4M5 19h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      ))}
+    </div>
+  </div>
+</div>
+
+<style>
+  .cv-dropdown {
+    position: relative;
+    display: inline-flex;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.85rem;
+    padding: 0.7rem 1.2rem;
+    border-radius: 0.55rem;
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    border: 1px solid transparent;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #FBF6F1;
+  }
+  .btn-primary:hover,
+  .cv-dropdown.is-open .btn-primary {
+    background: #b55e3c;
+    color: #FBF6F1;
+  }
+  .btn-secondary {
+    border-color: rgba(107, 63, 42, 0.35);
+    color: var(--ink);
+    background: rgba(243, 233, 223, 0.5);
+  }
+  .btn-secondary:hover,
+  .cv-dropdown.is-open .btn-secondary {
+    border-color: var(--brown);
+    background: rgba(107, 63, 42, 0.06);
+  }
+  .cv-trigger {
+    gap: 0.6rem;
+    white-space: nowrap;
+  }
+  .cv-chevron {
+    flex: 0 0 auto;
+    opacity: 0.85;
+    transition: transform 0.18s ease;
+    margin-top: 1px;
+  }
+  .cv-dropdown.is-open .cv-chevron {
+    transform: rotate(180deg);
+  }
+
+  .cv-menu {
+    position: absolute;
+    left: 0;
+    min-width: 19rem;
+    padding: 0.55rem;
+    background: #FBF6F1;
+    border: 1px solid var(--line-soft);
+    border-radius: 0.75rem;
+    box-shadow: 0 10px 30px rgba(42, 31, 26, 0.1), 0 2px 6px rgba(42, 31, 26, 0.04);
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+    transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease;
+    z-index: 30;
+  }
+  .cv-dropdown--down .cv-menu {
+    top: calc(100% + 0.55rem);
+    transform: translateY(-4px) scale(0.985);
+  }
+  .cv-dropdown--up .cv-menu {
+    bottom: calc(100% + 0.55rem);
+    transform: translateY(4px) scale(0.985);
+  }
+  .cv-dropdown--right .cv-menu {
+    left: auto;
+    right: 0;
+  }
+  .cv-dropdown.is-open .cv-menu {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+    visibility: visible;
+  }
+  .cv-menu-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #7a6a5f;
+    padding: 0.55rem 0.7rem 0.45rem;
+  }
+  .cv-menu-items {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+  .cv-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.7rem 0.7rem;
+    border-radius: 0.5rem;
+    text-decoration: none;
+    color: var(--ink);
+    font-size: 0.86rem;
+    line-height: 1.3;
+    transition: background-color 0.14s ease, color 0.14s ease;
+  }
+  .cv-item:hover,
+  .cv-item:focus-visible {
+    background: rgba(107, 63, 42, 0.07);
+    color: var(--ink);
+    outline: none;
+  }
+  .cv-item.is-primary {
+    background: rgba(200, 106, 74, 0.06);
+  }
+  .cv-item.is-primary:hover,
+  .cv-item.is-primary:focus-visible {
+    background: rgba(200, 106, 74, 0.12);
+  }
+  .cv-item-main {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-width: 0;
+  }
+  .cv-item-name {
+    min-width: 0;
+  }
+  .cv-badge {
+    flex: 0 0 auto;
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--brown);
+    background: rgba(107, 63, 42, 0.1);
+    padding: 0.22rem 0.45rem;
+    border-radius: 999px;
+  }
+  .cv-item-icon {
+    flex: 0 0 auto;
+    color: #8a7768;
+    transition: transform 0.14s ease, color 0.14s ease;
+  }
+  .cv-item:hover .cv-item-icon,
+  .cv-item:focus-visible .cv-item-icon {
+    color: var(--accent);
+    transform: translateY(1px);
+  }
+
+  @media (max-width: 640px) {
+    .cv-dropdown {
+      width: 100%;
+      max-width: 20rem;
+    }
+    .cv-trigger {
+      width: 100%;
+    }
+    .cv-menu {
+      min-width: 100%;
+      width: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cv-menu,
+    .cv-chevron,
+    .cv-item,
+    .cv-item-icon {
+      transition: none !important;
+    }
+  }
+</style>
+
+<script>
+  function initCvDropdowns() {
+    document.querySelectorAll<HTMLElement>('[data-cv-dropdown]').forEach((root) => {
+      if (root.dataset.cvReady === 'true') return;
+      root.dataset.cvReady = 'true';
+
+      const trigger = root.querySelector<HTMLButtonElement>('[data-cv-trigger]');
+      const menu = root.querySelector<HTMLElement>('[data-cv-menu]');
+      if (!trigger || !menu) return;
+      const items = () => Array.from(menu.querySelectorAll<HTMLAnchorElement>('[data-cv-item]'));
+
+      let closeTimer: number | undefined;
+
+      const open = () => {
+        window.clearTimeout(closeTimer);
+        root.classList.add('is-open');
+        trigger.setAttribute('aria-expanded', 'true');
+        items().forEach((el) => (el.tabIndex = 0));
+      };
+      const close = (restoreFocus = false) => {
+        window.clearTimeout(closeTimer);
+        root.classList.remove('is-open');
+        trigger.setAttribute('aria-expanded', 'false');
+        items().forEach((el) => (el.tabIndex = -1));
+        if (restoreFocus) trigger.focus();
+      };
+      const scheduleClose = () => {
+        window.clearTimeout(closeTimer);
+        closeTimer = window.setTimeout(() => close(false), 120);
+      };
+
+      trigger.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (root.classList.contains('is-open')) close(false);
+        else {
+          open();
+          items()[0]?.focus();
+        }
+      });
+
+      trigger.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          open();
+          items()[0]?.focus();
+        }
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          close(true);
+        }
+      });
+
+      root.addEventListener('pointerenter', (e) => {
+        if (e.pointerType === 'mouse') open();
+      });
+      root.addEventListener('pointerleave', (e) => {
+        if (e.pointerType === 'mouse') scheduleClose();
+      });
+      root.addEventListener('focusin', () => {
+        window.clearTimeout(closeTimer);
+      });
+
+      menu.addEventListener('keydown', (e) => {
+        const list = items();
+        const idx = list.indexOf(document.activeElement as HTMLAnchorElement);
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          close(true);
+        } else if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          list[Math.min(idx + 1, list.length - 1)]?.focus();
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          if (idx <= 0) close(true);
+          else list[idx - 1]?.focus();
+        } else if (e.key === 'Tab') {
+          close(false);
+        }
+      });
+
+      menu.addEventListener('focusout', () => {
+        requestAnimationFrame(() => {
+          if (!root.contains(document.activeElement)) close(false);
+        });
+      });
+
+      items().forEach((item) => {
+        item.addEventListener('click', () => close(false));
+      });
+
+      document.addEventListener('pointerdown', (e) => {
+        if (!root.contains(e.target as Node)) close(false);
+      });
+    });
+  }
+
+  initCvDropdowns();
+  document.addEventListener('astro:page-load', initCvDropdowns);
+</script>
