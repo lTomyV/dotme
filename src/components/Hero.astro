@@ -2,7 +2,6 @@
 import { Image } from 'astro:assets';
 import pp from '../assets/pp.jpeg';
 import { profile } from '../data/profile';
-import CvDropdown from './CvDropdown.astro';
 import LanguageToggle from './LanguageToggle.astro';
 import MountainBackdrop from './MountainBackdrop.astro';
 
@@ -16,6 +15,7 @@ const p = profile.es;
     </a>
     <div class="hero-top-right">
       <nav class="top-nav" aria-label="Primary">
+        <a href="#cases" data-i18n="ui.navCases">{p.ui.navCases}</a>
         <a href="#experience" data-i18n="ui.navExperience">{p.ui.navExperience}</a>
         <a href="#skills" data-i18n="ui.navSkills">{p.ui.navSkills}</a>
         <a href="#contact" data-i18n="ui.navContact">{p.ui.navContact}</a>
@@ -36,10 +36,8 @@ const p = profile.es;
       <p class="hero-availability muted" data-i18n="meta.availabilityLine">{p.meta.availabilityLine}</p>
 
       <div class="hero-actions">
-        <CvDropdown variant="primary" />
-        <button type="button" class="btn btn-secondary" data-copy-email data-email={p.contact.email}>
-          <span data-i18n="hero.ctaEmail">{p.hero.ctaEmail}</span>
-        </button>
+        <a class="btn btn-primary" href="#cases" data-i18n="hero.ctaCases">{p.hero.ctaCases}</a>
+        <a class="btn btn-secondary" href={`mailto:${p.contact.email}`} data-i18n="hero.ctaTalk">{p.hero.ctaTalk}</a>
       </div>
 
       <div class="hero-links">
@@ -49,10 +47,6 @@ const p = profile.es;
         <span class="link-sep" aria-hidden="true">·</span>
         <a href={p.contact.github} target="_blank" rel="noopener noreferrer">
           <i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span>
-        </a>
-        <span class="link-sep" aria-hidden="true">·</span>
-        <a href={p.contact.credly} target="_blank" rel="noopener noreferrer">
-          <i class="fa-solid fa-award" aria-hidden="true"></i><span>Credly</span>
         </a>
       </div>
     </div>

@@ -15,7 +15,7 @@ const year = new Date().getFullYear();
     <span class="cactus"></span>
   </div>
   <div class="container">
-    <p class="section-label">04 / <span data-i18n="ui.sectionContact">{p.ui.sectionContact}</span></p>
+    <p class="section-label">05 / <span data-i18n="ui.sectionContact">{p.ui.sectionContact}</span></p>
     <div class="footer-grid">
       <div>
         <h2 class="section-title footer-title" id="contact-title" data-i18n="ui.sectionContact">{p.ui.sectionContact}</h2>
@@ -34,10 +34,6 @@ const year = new Date().getFullYear();
           <a class="contact-value" href={`mailto:${p.contact.email}`}>{p.contact.email}</a>
         </div>
         <div class="contact-row">
-          <span class="contact-label"><i class="fa-solid fa-phone" aria-hidden="true"></i> Tel</span>
-          <a class="contact-value" href={p.contact.phoneHref}>{p.contact.phone}</a>
-        </div>
-        <div class="contact-row">
           <span class="contact-label"><i class="fa-solid fa-link" aria-hidden="true"></i> Links</span>
           <div class="contact-links">
             <a href={p.contact.linkedin} target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i> LinkedIn</a>
@@ -50,7 +46,7 @@ const year = new Date().getFullYear();
 
     <div class="footer-bottom">
       <p>© {year} {p.meta.name}</p>
-      <p class="muted footer-note" data-i18n="ui.footerNote">IT/OT · Infraestructura crítica · Telecomunicaciones industriales</p>
+      <p class="muted footer-note" data-i18n="ui.footerNote">{p.ui.footerNote}</p>
     </div>
   </div>
 </footer>

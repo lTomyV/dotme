@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import Highlights from '../components/Highlights.astro';
+import CaseStudies from '../components/CaseStudies.astro';
 import Experience from '../components/Experience.astro';
 import Skills from '../components/Skills.astro';
 import Education from '../components/Education.astro';
@@ -11,12 +12,13 @@ import { profile } from '../data/profile';
 const p = profile.es;
 const title = `${p.meta.name} — ${p.hero.role}`;
 const description =
-  'Ingeniero IT/OT para minería y Oil & Gas. Infraestructura crítica, redes industriales, telecomunicaciones y sistemas en producción. Disponible para roster y viajes a sitio.';
+  'Forward Deployed Engineer: discovery, diseño e implementación de soluciones con Python, TypeScript, SQL y APIs. Entrega a clientes internacionales, integraciones y despliegue en producción. Contractor-ready, bilingüe C2 y disponible para viajes a sitio.';
 ---
 <BaseLayout title={title} description={description} lang="es">
   <Hero />
   <main>
     <Highlights />
+    <CaseStudies />
     <Experience />
     <Skills />
     <Education />

@@ -1,0 +1,115 @@
+---
+import { profile } from '../data/profile';
+const p = profile.es;
+---
+<section class="section cases" id="cases" aria-labelledby="cases-title">
+  <div class="container">
+    <p class="section-label">01 / <span data-i18n="ui.sectionCases">{p.ui.sectionCases}</span></p>
+    <h2 class="section-title" id="cases-title" data-i18n="ui.sectionCases">{p.ui.sectionCases}</h2>
+
+    <div class="cases-list">
+      {p.cases.map((c, i) => (
+        <article class="case-card">
+          <div class="case-head">
+            <p class="case-tag" data-i18n={`cases.${i}.tag`}>{c.tag}</p>
+            <h3 class="case-title" data-i18n={`cases.${i}.title`}>{c.title}</h3>
+          </div>
+          <dl class="case-steps">
+            <div class="case-step">
+              <dt data-i18n="ui.caseProblem">{p.ui.caseProblem}</dt>
+              <dd data-i18n={`cases.${i}.problem`}>{c.problem}</dd>
+            </div>
+            <div class="case-step">
+              <dt data-i18n="ui.caseDecision">{p.ui.caseDecision}</dt>
+              <dd data-i18n={`cases.${i}.decision`}>{c.decision}</dd>
+            </div>
+            <div class="case-step">
+              <dt data-i18n="ui.caseIntegration">{p.ui.caseIntegration}</dt>
+              <dd data-i18n={`cases.${i}.integration`}>{c.integration}</dd>
+            </div>
+            <div class="case-step case-step--result">
+              <dt data-i18n="ui.caseResult">{p.ui.caseResult}</dt>
+              <dd data-i18n={`cases.${i}.result`}>{c.result}</dd>
+            </div>
+          </dl>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .cases {
+    background: #EFE7DC;
+  }
+  .cases-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .case-card {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: rgba(251, 246, 241, 0.65);
+    padding: 1.75rem 1.9rem;
+  }
+  .case-head {
+    margin-bottom: 1.35rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .case-tag {
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--brown);
+    margin-bottom: 0.4rem;
+  }
+  .case-title {
+    font-size: 1.18rem;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .case-steps {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 2rem;
+    margin: 0;
+  }
+  .case-step dt {
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--slate);
+    margin-bottom: 0.35rem;
+  }
+  .case-step dd {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: #4a3e36;
+  }
+  .case-step--result {
+    padding-left: 0.9rem;
+    border-left: 2px solid var(--accent);
+  }
+  .case-step--result dt {
+    color: var(--brown);
+  }
+  .case-step--result dd {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  @media (max-width: 760px) {
+    .case-card {
+      padding: 1.35rem 1.25rem;
+    }
+    .case-steps {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+  }
+</style>

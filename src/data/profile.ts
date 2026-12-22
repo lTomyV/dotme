@@ -3,6 +3,7 @@ export type Locale = 'es' | 'en';
 export interface Highlight {
   value: string;
   label: string;
+  url?: string;
 }
 
 export interface ExperienceItem {
@@ -10,7 +11,17 @@ export interface ExperienceItem {
   role: string;
   period: string;
   location: string;
+  url?: string;
   bullets: string[];
+}
+
+export interface CaseStudy {
+  tag: string;
+  title: string;
+  problem: string;
+  decision: string;
+  integration: string;
+  result: string;
 }
 
 export interface SkillGroup {
@@ -47,12 +58,15 @@ export interface Profile {
   hero: {
     role: string;
     summary: string;
+    ctaCases: string;
+    ctaTalk: string;
     ctaCv: string;
     ctaEmail: string;
     copied: string;
     photoAlt: string;
   };
   highlights: Highlight[];
+  cases: CaseStudy[];
   experience: ExperienceItem[];
   skills: SkillGroup[];
   education: EducationItem[];
@@ -63,8 +77,6 @@ export interface Profile {
   };
   contact: {
     email: string;
-    phone: string;
-    phoneHref: string;
     github: string;
     linkedin: string;
     credly: string;
@@ -72,10 +84,16 @@ export interface Profile {
     cvs: CvOption[];
   };
   ui: {
+    navCases: string;
     navExperience: string;
     navSkills: string;
     navEducation: string;
     navContact: string;
+    sectionCases: string;
+    caseProblem: string;
+    caseDecision: string;
+    caseIntegration: string;
+    caseResult: string;
     sectionExperience: string;
     sectionSkills: string;
     sectionEducation: string;
@@ -93,6 +111,16 @@ export interface Profile {
     footerNote: string;
     cvMenuLabel: string;
     cvPrimaryBadge: string;
+    githubLabel: string;
+    githubCommits: string;
+    githubLines: string;
+    githubRepos: string;
+    githubYears: string;
+    githubPullRequests: string;
+    githubLanguages: string;
+    githubOther: string;
+    githubSince: string;
+    githubNote: string;
   };
 }
 
@@ -100,106 +128,166 @@ export const profile: Record<Locale, Profile> = {
   es: {
     meta: {
       name: 'Tomás Vogel',
-      location: 'Entre Ríos, Argentina',
+      location: 'Entre Ríos, Argentina · Remoto Worldwide (UTC-3)',
       availabilityLine:
-        'Disponibilidad para viajes a sitio, relocalización y esquemas roster (14x14 / 21x7).'
+        'Contractor-ready desde Argentina · Disponible para viajes a sitio con clientes (2-3 viajes/mes) · Bilingüe español/inglés (C2).'
     },
     hero: {
-      role: 'Ingeniero IT/OT & Telecomunicaciones Industriales',
+      role: 'Forward Deployed Engineer | Soluciones e Implementación',
       summary:
-        'Ingeniero en Sistemas de Información (cursada completa), CCNA e inglés C2. Más de 5 años desplegando infraestructura crítica, redes físicas, servidores Linux/Windows y telemetría en tiempo real. Especializado en convergencia IT/OT para entornos industriales. Disponible para viajes a sitio, relocalización y esquemas roster.',
+        'Convierto problemas de negocio ambiguos en sistemas en producción, con ownership de producto y sistemas de punta a punta. Combino +5 años de ingeniería full-stack y backend con bases sólidas de redes, Linux y seguridad (CCNA) para liderar discovery, integraciones, despliegues y adopción real—desde SaaS multi-tenant hasta entornos hospitalarios 24/7. Uso agentes de IA a diario para acortar el time-to-value sin resignar control ni confiabilidad.',
+      ctaCases: 'Ver casos de despliegue',
+      ctaTalk: 'Hablemos',
       ctaCv: 'Descargar CV',
       ctaEmail: 'Copiar email',
       copied: 'Email copiado',
       photoAlt: 'Foto de Tomás Vogel'
     },
     highlights: [
-      { value: '5+ años', label: 'Sistemas e infraestructura en producción' },
-      { value: '250+ CCU', label: 'Operación en tiempo real (600+ DAU)' },
-      { value: 'Inglés C2', label: 'EF SET bilingüe (ES/EN)' },
-      { value: 'Campo & roster', label: 'Licencia · aptitud +4.000 msnm · 14x14/21x7' }
+      { value: '+5 años', label: 'Ingeniería end-to-end · discovery a producción' },
+      { value: '80+ entregas / 4.9★', label: 'Clientes internacionales · 60 reseñas · 60% recompra' },
+      { value: '+10 proyectos long term', label: 'Contratos de varios meses desarrollando parte del producto del cliente' },
+      {
+        value: 'Inglés C2',
+        label: 'Bilingüe ES/EN · discovery, demos y capacitación',
+        url: 'https://cert.efset.org/en/e9U2sK'
+      }
+    ],
+    cases: [
+      {
+        tag: 'SaaS inmobiliario · Product Owner',
+        title: 'InmoSimple: de planillas sueltas a plataforma multi-tenant',
+        problem:
+          'Dueños de inmobiliarias gestionaban alquileres, pagos e inquilinos en herramientas separadas, sin una vista única por agencia ni control confiable de mora.',
+        decision:
+          'Modelar el negocio como plataforma B2B2C multi-tenant con un motor financiero idempotente de pagos y recargos por mora (FastAPI, React, TypeScript, PostgreSQL).',
+        integration:
+          'Despliegue sobre Docker, Nginx y CI/CD, con pipelines asíncronos de datos (reintentos, idempotencia y monitoreo) y prototipos con LLMs y n8n.',
+        result:
+          '2 agencias en producción, 8 agentes y 80+ inquilinos gestionados; dashboards para dueños, vista super-admin y capacitación en vivo para usuarios no técnicos.'
+      },
+      {
+        tag: 'Salud 24/7 · ISO',
+        title: 'USMA: una sola plataforma para identidades y sistemas hospitalarios',
+        problem:
+          'Para editar un solo usuario, el personal de soporte debía abrir por separado Active Directory, los sistemas del hospital y la telemetría de red.',
+        decision:
+          'Construir USMA, una plataforma Dockerizada que unifica la gestión de identidades y expone las operaciones comunes vía REST APIs.',
+        integration:
+          'Integración con Active Directory (LDAPS), sistemas hospitalarios y Fortinet API, con documentación técnica y entrega bajo requisitos ISO de gestión de calidad.',
+        result:
+          'Adoptada por todo el departamento de infraestructura en un entorno 24/7; además se actualizó la red física (cableado, switches, patch panels y diagnóstico Tier-3).'
+      },
+      {
+        tag: 'Rendimiento en cliente · Alemania',
+        title: 'Auditoría de CPU en cliente y recuperación de FPS en tiempo real',
+        problem:
+          'Los usuarios conectados a una plataforma multijugador en tiempo real sufrían caídas de FPS: los scripts ejecutados en el cliente consumían CPU de forma anómala y degradaban la experiencia en sesión.',
+        decision:
+          'Perfilizar el tiempo de CPU del lado del cliente y atacar la causa raíz en los scripts mal optimizados, en lugar de escalar el servidor o parchear síntomas.',
+        integration:
+          'Trabajo remoto con el cliente en Alemania: identificación de los scripts con mayor costo de CPU, limpieza y refactor, y verificación del consumo tras los cambios.',
+        result:
+          '~40% menos de tiempo de CPU en los equipos de los usuarios, recuperando fluidez y FPS en sesión.'
+      },
+      {
+        tag: 'Arquitectura orientada a eventos',
+        title: 'Framework server-side orientado a eventos, construido desde cero',
+        problem:
+          'Sin una base común, la lógica del servidor quedaba repartida en módulos acoplados que duplicaban manejo de estado y coordinación entre funcionalidades.',
+        decision:
+          'Diseñé e implementé el framework completo del servidor con arquitectura orientada a eventos: cada evento encadena al siguiente y los módulos se suscriben de forma desacoplada, complementado con hilos/tareas asíncronas para trabajo concurrente y periódico.',
+        integration:
+          'Definí el contrato de eventos y el ciclo de vida de los handlers para que la lógica de negocio reaccione a eventos en vez de llamarse entre módulos, mientras las tareas concurrentes se ejecutan en hilos separados.',
+        result:
+          'Una plataforma base reutilizable y extensible sobre la que se construyó el resto del sistema, con menos acoplamiento y nuevas funcionalidades sin reescribir la lógica existente.'
+      }
     ],
     experience: [
       {
-        org: 'Universidad Adventista del Plata',
-        role: 'Ayudante de Cátedra — Redes y Telecomunicaciones II',
-        period: 'Ago 2026 - Presente',
-        location: 'Entre Ríos, Argentina',
-        bullets: [
-          'Laboratorios de switching, routing, subredes/VLANs, configuración de equipos y diagnóstico de fallas.'
-        ]
-      },
-      {
         org: 'Inmosimple (inmosimple.com.ar)',
-        role: 'Ingeniero de Infraestructura y Sistemas',
-        period: 'Feb 2026 – Presente',
-        location: 'Plataforma SaaS B2B2C',
+        role: 'Full Stack Software Engineer & Product Owner',
+        period: '2026 – Presente',
+        location: 'Plataforma SaaS B2B2C multi-tenant',
         bullets: [
-          'Infraestructura Linux productiva con Docker y Nginx: aislamiento, SSL automatizado y alta disponibilidad.',
-          'Pipelines de datos asíncronos (reintentos, idempotencia, monitoreo) y flujos de CI/CD.'
+          'Discovery con dueños de inmobiliarias: convertí sus flujos de alquileres, pagos e inquilinos en requerimientos y una plataforma en producción (FastAPI, React, TypeScript, PostgreSQL).',
+          'Rollout a las primeras agencias: 2 en producción, 8 agentes y 80+ inquilinos gestionados; capacitación y demos en vivo para usuarios no técnicos.',
+          'Motor financiero idempotente de pagos y recargos por mora, dashboards para dueños y vista super-admin multi-agencia.',
+          'Entrega sobre Docker, Nginx y CI/CD, con pipelines asíncronos de datos (reintentos, idempotencia y monitoreo) y prototipos con LLMs y n8n.'
         ]
       },
       {
         org: 'Sanatorio Adventista del Plata',
-        role: 'Ingeniero de Infraestructura IT y Sistemas (Práctica Profesional Supervisada, 400 hs)',
-        period: 'Dic 2025 – Abr 2026',
-        location: 'Entorno hospitalario de misión crítica 24/7',
+        role: 'Software & Systems Engineer (Práctica Profesional Supervisada, 400 hs)',
+        period: '2025 – 2026',
+        location: 'Entorno hospitalario 24/7 · requisitos ISO de gestión de calidad',
         bullets: [
-          'Infraestructura física de red: cableado estructurado, switches, patch panels y diagnóstico Tier-3.',
-          'USMA: plataforma Docker para orquestación de red e identidades; integración con Active Directory (LDAPS), sistemas internos y telemetría Fortinet vía REST API.',
-          'Entornos aislados y tolerantes a fallos, con continuidad operativa 24/7.'
+          'Problema: el personal debía abrir cada sistema por separado para editar un usuario. Construí USMA, una plataforma Dockerizada que unifica Active Directory (LDAPS), sistemas hospitalarios y telemetría Fortinet vía REST APIs.',
+          'Adoptada por todo el departamento de infraestructura, con documentación técnica y entrega dentro de los requisitos ISO de gestión de calidad.',
+          'Actualización de la red física: cableado, switches, mapeo de patch panels y diagnóstico Tier-3.'
         ]
       },
       {
-        org: 'Origen Network',
-        role: 'Administrador de Sistemas e Infraestructura',
-        period: 'Nov 2024 – Jun 2025',
+        org: 'Origen Network (ElOrigen Company)',
+        role: 'Backend & Full Stack Developer',
+        period: '2024 – 2025',
         location: 'España (remoto)',
         bullets: [
-          'Administración de Windows Server de alta concurrencia: 250+ CCU, 600+ DAU, baja latencia.',
-          'Triage y RCA de incidentes en vivo, sincronización de estado en tiempo real, tuning CPU/memoria y administración MySQL/PostgreSQL.'
+          'Servicios backend en tiempo real para 250+ usuarios concurrentes y 600+ diarios, con optimización SQL y de CPU/memoria.',
+          'Triage y RCA de incidentes en producción, resolución de causas raíz y sincronización de estado en vivo.'
         ]
       },
       {
         org: 'Fiverr',
-        role: 'Ingeniero de Sistemas y Automatización',
-        period: 'Jun 2021 – May 2025',
+        role: 'Freelance Software Engineer (Customer-Facing)',
+        period: '2021 – 2025',
         location: 'EE. UU., Canadá y Europa (remoto)',
+        url: 'https://www.fiverr.com/itomyv',
         bullets: [
-          'Más de 60 módulos de servidor, automatizaciones e integraciones API en ciclo completo (SDLC).',
-          'Calificación promedio 4.9/5.0 durante 4 años con comunicación técnica en inglés.'
+          '80+ órdenes entregadas, 47 reseñas positivas con 4.9/5.0 y 60% de compras de clientes recurrentes: setup de servidores, módulos a medida, integraciones y diagnósticos.',
+          'Auditoría de rendimiento en cliente (Alemania): detecté scripts que consumían CPU y degradaban los FPS de los usuarios, y lideré la limpieza, reduciendo ~40% el tiempo de CPU del lado del cliente.',
+          'Liderazgo técnico (España): 7 meses a cargo de la entrega técnica para un grupo de clientes y onboarding de un desarrollador junior.'
+        ]
+      },
+      {
+        org: 'Universidad Adventista del Plata',
+        role: 'Ayudante de Cátedra — Redes y Telecomunicaciones II',
+        period: '2026 - Presente',
+        location: 'Entre Ríos, Argentina',
+        bullets: [
+          'Laboratorios de switching, routing, subredes/VLANs y diagnóstico de conectividad.'
         ]
       }
     ],
     skills: [
       {
-        title: 'Redes & OT / Telecomunicaciones',
+        title: 'Entrega al cliente & Discovery',
         items: [
-          'Cisco CCNA (L2/L3, VLANs, routing)',
-          'RF y enlaces inalámbricos',
-          'Cableado estructurado y fibra óptica',
-          'Patch panels y documentación de red',
-          'Monitoreo de red y telemetría (SCADA networking)'
+          'Discovery y relevamiento de requerimientos',
+          'Análisis de negocio y diseño de soluciones',
+          'Planificación de implementación y rollout',
+          'Onboarding, capacitación y documentación técnica',
+          'Demos, comunicación con stakeholders e inglés C2'
         ]
       },
       {
-        title: 'Seguridad & Sistemas',
+        title: 'Ingeniería & Integraciones',
         items: [
-          'Fortinet (FortiOS / REST API)',
-          'Segmentación IT/OT, AD (LDAPS), SSL/TLS, RBAC',
-          'Linux (Ubuntu/Debian) y Windows Server',
-          'Docker, Nginx (reverse proxy)',
-          'CI/CD, Git y GitHub Actions'
+          'Python (FastAPI), TypeScript, Node.js y React',
+          'REST APIs, OpenAPI e integraciones de sistemas',
+          'SQL, PostgreSQL y MySQL',
+          'Active Directory (LDAPS) y Fortinet API',
+          'Docker, Linux, Nginx, CI/CD y GitHub Actions'
         ]
       },
       {
-        title: 'Backend & Datos',
+        title: 'Datos, IA & Infraestructura',
         items: [
-          'Python (FastAPI), Node.js / TypeScript',
-          'PostgreSQL y MySQL',
-          'Optimización SQL y administración de bases en vivo',
-          'Sincronización de estado en tiempo real',
-          'Diagnóstico root-cause Tier-3'
+          'ETL, transformación de datos y pipelines idempotentes',
+          'Azure Data Factory y Power BI (DAX, Power Query)',
+          'Agentes de IA y LLMs (Claude Code, Cursor, Codex, n8n, Ollama)',
+          'Redes, segmentación IT/OT y SSL/TLS',
+          'Diagnóstico root-cause Tier-3 y soporte en producción'
         ]
       }
     ],
@@ -207,8 +295,8 @@ export const profile: Record<Locale, Profile> = {
       {
         title: 'Ingeniería en Sistemas de Información (B.Eng.)',
         org: 'Universidad Adventista del Plata',
-        period: '2020 – 2026',
-        note: 'Cursada 100% aprobada; últimos finales en curso (graduación: mayo).'
+        period: '2020 – Presente',
+        note: 'Graduación prevista: 2027 (2 finales restantes).'
       },
       {
         title: 'Analista en Sistemas de Información',
@@ -221,7 +309,7 @@ export const profile: Record<Locale, Profile> = {
       {
         title: 'CCNA: Switching, Routing, and Wireless Essentials',
         issuer: 'Cisco Networking Academy',
-        period: 'Jul 2025',
+        period: '2025',
         url: 'https://www.credly.com/badges/f77b3d45-dad1-43ae-a338-26b139567bb3'
       },
       {
@@ -232,23 +320,26 @@ export const profile: Record<Locale, Profile> = {
       }
     ],
     clearances: {
-      title: 'Habilitantes operativos',
+      title: 'Disponibilidad & habilitantes',
       items: [
-        'Licencia Nacional de Conducir vigente.',
-        'Aptitud médica para trabajo en campo y gran altura geográfica (+4.000 msnm).',
-        'Disponibilidad para esquemas roster (14x14 / 21x7), viajes a sitio y guardias on-call.'
+        'Contractor-ready desde Argentina; remoto worldwide (UTC-3).',
+        'Disponible para viajes a sitio y trabajo con clientes (2-3 viajes/mes), relocalización y esquemas roster (14x14 / 21x7).',
+        'Licencia Nacional de Conducir vigente y aptitud médica para trabajo en campo y gran altura geográfica (+4.000 msnm).'
       ]
     },
     contact: {
       email: 'ingtomasvogel@gmail.com',
-      phone: '+54 343 512-0429',
-      phoneHref: 'tel:+543435120429',
       github: 'https://github.com/ltomyv',
       linkedin: 'https://linkedin.com/in/tomasvogel',
       credly: 'https://www.credly.com/badges/f77b3d45-dad1-43ae-a338-26b139567bb3',
-      cvPath: '/Tomas_Vogel_CV_ITOT.pdf',
+      cvPath: '/Tomas_Vogel_FDE_Forward_Deployed_Engineer.pdf',
       cvs: [
-        { label: 'IT/OT & Telecomunicaciones Industriales', path: '/Tomas_Vogel_CV_ITOT.pdf', primary: true },
+        {
+          label: 'Forward Deployed Engineer | Soluciones e Implementación',
+          path: '/Tomas_Vogel_FDE_Forward_Deployed_Engineer.pdf',
+          primary: true
+        },
+        { label: 'IT/OT & Telecomunicaciones Industriales', path: '/Tomas_Vogel_CV_ITOT.pdf' },
         { label: 'Backend Software Engineer', path: '/Tomas_Vogel_CV_Backend.pdf' },
         { label: 'Full Stack Software Engineer', path: '/Tomas_Vogel_CV_FullStack.pdf' },
         { label: 'BI / Data Analyst', path: '/Tomas_Vogel_CV_BI_Data_Analyst.pdf' },
@@ -257,132 +348,208 @@ export const profile: Record<Locale, Profile> = {
       ]
     },
     ui: {
+      navCases: 'Casos',
       navExperience: 'Experiencia',
       navSkills: 'Competencias',
       navEducation: 'Formación',
       navContact: 'Contacto',
+      sectionCases: 'Casos de despliegue',
+      caseProblem: 'Problema del cliente',
+      caseDecision: 'Decisión técnica',
+      caseIntegration: 'Integración / Infra',
+      caseResult: 'Resultado',
       sectionExperience: 'Experiencia',
       sectionSkills: 'Competencias técnicas',
-      sectionEducation: 'Formación, certificaciones y habilitantes',
+      sectionEducation: 'Formación, certificaciones y disponibilidad',
       sectionContact: 'Contacto',
       highlightsLabel: 'Resumen',
       educationLabel: 'Formación',
       certificationsLabel: 'Certificaciones',
-      clearancesLabel: 'Habilitantes operativos',
+      clearancesLabel: 'Disponibilidad & habilitantes',
       present: 'Presente',
       downloadCv: 'Descargar CV',
       copyEmail: 'Copiar email',
       copied: 'Email copiado',
       verifyCredential: 'Ver credencial',
       languageLabel: 'Idioma',
-      footerNote: 'IT/OT · Infraestructura crítica · Telecomunicaciones industriales',
+      footerNote: 'FDE · Entrega al cliente · Python, TypeScript, SQL & APIs',
       cvMenuLabel: 'Elegí una versión',
-      cvPrimaryBadge: 'Principal'
+      cvPrimaryBadge: 'Principal',
+      githubLabel: 'Evidencia en GitHub',
+      githubCommits: 'Commits propios',
+      githubLines: 'Líneas +/-',
+      githubRepos: 'Repositorios activos',
+      githubYears: 'Años en GitHub',
+      githubPullRequests: 'PRs mergeadas',
+      githubLanguages: 'Lenguajes',
+      githubOther: 'Otros',
+      githubSince: 'desde',
+      githubNote: 'Incluye repositorios propios y colaboraciones · mis commits, líneas y peso de lenguajes.'
     }
   },
   en: {
     meta: {
       name: 'Tomás Vogel',
-      location: 'Entre Ríos, Argentina',
+      location: 'Entre Ríos, Argentina · Remote Worldwide (UTC-3)',
       availabilityLine:
-        'Available for site travel, relocation, and roster rotations (14x14 / 21x7).'
+        'Contractor-ready from Argentina · Open to client travel (2-3 trips/month) · Bilingual English / Spanish (C2).'
     },
     hero: {
-      role: 'IT/OT & Industrial Telecommunications Engineer',
+      role: 'Forward Deployed Engineer | Solutions & Implementation Engineer',
       summary:
-        'Information Systems Engineer (coursework completed), CCNA certified, C2 English. 5+ years deploying critical infrastructure, physical networks, Linux/Windows servers, and real-time telemetry. Specialized in IT/OT convergence for industrial environments. Available for site travel, relocation, and roster rotations.',
+        'I turn ambiguous business problems into production systems, owning both the product and the systems behind it. +5 years of end-to-end full-stack and backend engineering backed by networking, Linux and security fundamentals (CCNA)—leading discovery, integrations, deployments and real adoption across multi-tenant SaaS and 24/7 healthcare environments. Daily AI-agent workflows to shorten time-to-value without losing control or reliability.',
+      ctaCases: 'Explore deployment cases',
+      ctaTalk: 'Let’s talk',
       ctaCv: 'Download CV',
       ctaEmail: 'Copy email',
       copied: 'Email copied',
       photoAlt: 'Photo of Tomás Vogel'
     },
     highlights: [
-      { value: '5+ years', label: 'Production systems & infrastructure' },
-      { value: '250+ CCU', label: 'Real-time operations (600+ DAU)' },
-      { value: 'C2 English', label: 'EF SET bilingual (ES/EN)' },
-      { value: 'Field & roster', label: "Driver's license · +4,000 masl fit · 14x14/21x7" }
+      { value: '+5 years', label: 'End-to-end engineering · discovery to production' },
+      { value: '80+ orders / 4.9★', label: 'International clients · 60 reviews · 60% repeat purchases' },
+      { value: '+10 long-term projects', label: 'Multi-month engagements building part of the client’s product' },
+      {
+        value: 'C2 English',
+        label: 'Bilingual ES/EN · discovery, demos & user training',
+        url: 'https://cert.efset.org/en/e9U2sK'
+      }
+    ],
+    cases: [
+      {
+        tag: 'Real-estate SaaS · Product Owner',
+        title: 'InmoSimple: from scattered spreadsheets to a multi-tenant platform',
+        problem:
+          'Agency owners managed rentals, payments and tenants across separate tools, with no single view per agency and no reliable control of late fees.',
+        decision:
+          'Model the business as a B2B2C multi-tenant platform with an idempotent financial engine for payments and late fees (FastAPI, React, TypeScript, PostgreSQL).',
+        integration:
+          'Shipped on Docker, Nginx and CI/CD, with async data pipelines (retries, idempotency, monitoring) and LLM/n8n prototypes.',
+        result:
+          '2 agencies live, 8 agents and 80+ tenants managed; dashboards for owners, a super-admin view and live training for non-technical users.'
+      },
+      {
+        tag: '24/7 healthcare · ISO',
+        title: 'USMA: one platform for hospital identities and systems',
+        problem:
+          'To edit a single user, support staff had to open Active Directory, hospital applications and network telemetry one by one.',
+        decision:
+          'Build USMA, a Dockerized platform that unifies identity management and exposes common operations through REST APIs.',
+        integration:
+          'Integrated Active Directory (LDAPS), hospital systems and Fortinet API, with technical documentation and delivery under ISO quality-management requirements.',
+        result:
+          'Adopted by the entire infrastructure department in a 24/7 environment; also upgraded the physical network (cabling, switches, patch panels and Tier-3 diagnostics).'
+      },
+      {
+        tag: 'Client-side performance · Germany',
+        title: 'Client CPU audit and FPS recovery in a real-time environment',
+        problem:
+          'Users connected to a real-time multiplayer platform were seeing FPS drops: scripts running on the client consumed anomalous CPU and degraded the in-session experience.',
+        decision:
+          'Profile client-side CPU time and fix the root cause in the poorly optimized scripts instead of scaling server hardware or patching symptoms.',
+        integration:
+          'Worked remotely with the client in Germany: identified the highest-cost scripts, cleaned up and refactored them, and verified CPU consumption after the changes.',
+        result:
+          '~40% less CPU time on users’ machines, restoring smoothness and FPS during sessions.'
+      },
+      {
+        tag: 'Event-driven architecture',
+        title: 'Event-driven server framework built from scratch',
+        problem:
+          'Without a shared foundation, server logic was spread across coupled modules that duplicated state handling and coordination between features.',
+        decision:
+          'Designed and implemented the entire server-side framework around an event-driven architecture: each event chains into the next and modules subscribe decoupled from one another, with async threads for concurrent and periodic work.',
+        integration:
+          'Defined the event contract and handler lifecycle so business modules react to events instead of calling each other directly, while concurrent tasks run on separate threads.',
+        result:
+          'A reusable, extensible foundation for the rest of the system: less coupling and new features without rewriting existing logic.'
+      }
     ],
     experience: [
       {
-        org: 'Universidad Adventista del Plata',
-        role: 'Teaching Assistant — Networks and Telecommunications II',
-        period: 'Ago 2026 - Present',
-        location: 'Entre Ríos, Argentina',
+        org: 'InmoSimple (inmosimple.com.ar)',
+        role: 'Full Stack Software Engineer & Product Owner',
+        period: '2026 – Present',
+        location: 'Multi-tenant B2B2C SaaS platform',
         bullets: [
-          'Hands-on labs for switching, routing, subnetting/VLANs, equipment configuration, and fault diagnosis.'
-        ]
-      },
-      {
-        org: 'Inmosimple (inmosimple.com.ar)',
-        role: 'Infrastructure & Systems Engineer',
-        period: 'Feb 2026 – Present',
-        location: 'B2B2C SaaS platform',
-        bullets: [
-          'Production Linux infrastructure with Docker and Nginx: isolation, automated SSL, and high availability.',
-          'Asynchronous data pipelines (retries, idempotency, monitoring) and CI/CD workflows.'
+          'Ran discovery with real-estate agency owners and turned their rental, payment and tenant workflows into requirements and a working platform (FastAPI, React, TypeScript, PostgreSQL).',
+          'Rolling out to the first agencies: 2 live, 8 agents and 80+ tenants managed; user training and live demos for non-technical stakeholders.',
+          'Built an idempotent financial engine for payments and late fees, plus dashboards for owners and a super-admin view across all agencies.',
+          'Ship on Docker, Nginx and CI/CD, with async data pipelines (retries, idempotency, monitoring) and LLM/n8n prototypes.'
         ]
       },
       {
         org: 'Sanatorio Adventista del Plata',
-        role: 'IT Infrastructure & Systems Engineer (Supervised Professional Practice, 400 hs)',
-        period: 'Dec 2025 – Apr 2026',
-        location: '24/7 mission-critical hospital environment',
+        role: 'Software & Systems Engineer (Supervised Professional Practice, 400 hrs)',
+        period: '2025 – 2026',
+        location: '24/7 healthcare environment · ISO quality-management requirements',
         bullets: [
-          'Physical network infrastructure: structured cabling, switches, patch panels, and Tier-3 diagnostics.',
-          'USMA: Docker platform for network and identity orchestration; integrated Active Directory (LDAPS), internal systems, and Fortinet telemetry via REST API.',
-          'Isolated, fault-tolerant environments ensuring 24/7 operational continuity.'
+          'Problem: support staff had to open each system separately to edit a single user. Built USMA, one Dockerized platform that unifies Active Directory (LDAPS), hospital systems and Fortinet telemetry via REST APIs.',
+          'Adopted by the whole infrastructure department, with technical documentation and delivery within the hospital’s ISO quality-management requirements.',
+          'Upgraded the physical network: structured cabling, switches, patch-panel mapping and Tier-3 troubleshooting.'
         ]
       },
       {
-        org: 'Origen Network',
-        role: 'Systems & Infrastructure Administrator',
-        period: 'Nov 2024 – Jun 2025',
+        org: 'ElOrigen Company (Origen Network)',
+        role: 'Backend & Full Stack Developer',
+        period: '2024 – 2025',
         location: 'Spain (remote)',
         bullets: [
-          'High-concurrency Windows Server operations: 250+ CCU, 600+ DAU, low latency.',
-          'Live incident triage and RCA, real-time state sync, CPU/memory tuning, and MySQL/PostgreSQL administration.'
+          'Engineered real-time backend services for 250+ concurrent and 600+ daily active users; optimized SQL and CPU/memory use.',
+          'Live incident triage and RCA, root-cause resolution and real-time state synchronization.'
         ]
       },
       {
         org: 'Fiverr',
-        role: 'Systems & Automation Engineer',
-        period: 'Jun 2021 – May 2025',
+        role: 'Freelance Software Engineer (Customer-Facing)',
+        period: '2021 – 2025',
         location: 'US, Canada & Europe (remote)',
+        url: 'https://www.fiverr.com/itomyv',
         bullets: [
-          '60+ server modules, automations, and API integrations across the full SDLC.',
-          '4.9/5.0 average rating over 4 years with fluent technical communication in English.'
+          '80+ completed orders, 47 positive reviews at 4.9/5.0 and 60% of purchases from repeat clients: server setup, custom modules, integrations and diagnostics.',
+          'Client-side performance audit (Germany): found poorly optimized scripts consuming CPU and dropping users’ FPS, and led the cleanup, cutting client CPU time by ~40%.',
+          'Technical lead (Spain): for 7 months, owned the technical side of a new server for a group of clients and onboarded a junior developer.'
+        ]
+      },
+      {
+        org: 'Universidad Adventista del Plata',
+        role: 'Teaching Assistant — Networks and Telecommunications II',
+        period: '2026 - Present',
+        location: 'Entre Ríos, Argentina',
+        bullets: [
+          'Hands-on labs for switching, routing, subnetting/VLANs, and connectivity troubleshooting.'
         ]
       }
     ],
     skills: [
       {
-        title: 'Networks & OT / Telecommunications',
+        title: 'Customer Delivery & Discovery',
         items: [
-          'Cisco CCNA (L2/L3, VLANs, routing)',
-          'RF and wireless links',
-          'Structured cabling and fiber optics',
-          'Patch panels and network documentation',
-          'Network monitoring and telemetry (SCADA networking)'
+          'Discovery and requirements gathering',
+          'Business analysis and solution design',
+          'Implementation planning and rollout',
+          'Onboarding, user training and technical documentation',
+          'Product demos, stakeholder communication and C2 English'
         ]
       },
       {
-        title: 'Security & Systems',
+        title: 'Engineering & Integrations',
         items: [
-          'Fortinet (FortiOS / REST API)',
-          'IT/OT segmentation, AD (LDAPS), SSL/TLS, RBAC',
-          'Linux (Ubuntu/Debian) and Windows Server',
-          'Docker, Nginx (reverse proxy)',
-          'CI/CD, Git and GitHub Actions'
+          'Python (FastAPI), TypeScript, Node.js and React',
+          'REST APIs, OpenAPI and system integrations',
+          'SQL, PostgreSQL and MySQL',
+          'Active Directory (LDAPS) and Fortinet API',
+          'Docker, Linux, Nginx, CI/CD and GitHub Actions'
         ]
       },
       {
-        title: 'Backend & Data',
+        title: 'Data, AI & Infrastructure',
         items: [
-          'Python (FastAPI), Node.js / TypeScript',
-          'PostgreSQL and MySQL',
-          'SQL optimization and live database administration',
-          'Real-time state synchronization',
-          'Tier-3 root-cause diagnostics'
+          'ETL, data transformation and idempotent async pipelines',
+          'Azure Data Factory and Power BI (DAX, Power Query)',
+          'AI agents and LLMs (Claude Code, Cursor, Codex, n8n, Ollama)',
+          'Networking, IT/OT segmentation and SSL/TLS',
+          'Tier-3 root-cause diagnostics and production support'
         ]
       }
     ],
@@ -390,8 +557,8 @@ export const profile: Record<Locale, Profile> = {
       {
         title: 'B.Eng. in Information Systems Engineering',
         org: 'Universidad Adventista del Plata',
-        period: '2020 – 2026',
-        note: 'Coursework 100% completed; final exams in progress (graduation: May).'
+        period: '2020 – Present',
+        note: 'Expected graduation: 2027 (2 final exams remaining).'
       },
       {
         title: 'Information Systems Analyst',
@@ -404,7 +571,7 @@ export const profile: Record<Locale, Profile> = {
       {
         title: 'CCNA: Switching, Routing, and Wireless Essentials',
         issuer: 'Cisco Networking Academy',
-        period: 'Jul 2025',
+        period: '2025',
         url: 'https://www.credly.com/badges/f77b3d45-dad1-43ae-a338-26b139567bb3'
       },
       {
@@ -415,23 +582,26 @@ export const profile: Record<Locale, Profile> = {
       }
     ],
     clearances: {
-      title: 'Field & operational clearances',
+      title: 'Availability & operational clearances',
       items: [
-        "Valid national driver's license.",
-        'Medical clearance for field work and high-altitude operations (+4,000 masl).',
-        'Available for roster rotations (14x14 / 21x7), site travel, and on-call duty.'
+        'Contractor-ready from Argentina; remote worldwide (UTC-3).',
+        'Available for client travel and on-site work (2-3 trips/month), relocation, and roster rotations (14x14 / 21x7).',
+        "Valid national driver's license and medical clearance for field work and high-altitude operations (+4,000 masl)."
       ]
     },
     contact: {
       email: 'ingtomasvogel@gmail.com',
-      phone: '+54 343 512-0429',
-      phoneHref: 'tel:+543435120429',
       github: 'https://github.com/ltomyv',
       linkedin: 'https://linkedin.com/in/tomasvogel',
       credly: 'https://www.credly.com/badges/f77b3d45-dad1-43ae-a338-26b139567bb3',
-      cvPath: '/Tomas_Vogel_CV_ITOT.pdf',
+      cvPath: '/Tomas_Vogel_FDE_Forward_Deployed_Engineer.pdf',
       cvs: [
-        { label: 'IT/OT & Industrial Telecommunications', path: '/Tomas_Vogel_CV_ITOT.pdf', primary: true },
+        {
+          label: 'Forward Deployed Engineer | Solutions & Implementation',
+          path: '/Tomas_Vogel_FDE_Forward_Deployed_Engineer.pdf',
+          primary: true
+        },
+        { label: 'IT/OT & Industrial Telecommunications', path: '/Tomas_Vogel_CV_ITOT.pdf' },
         { label: 'Backend Software Engineer', path: '/Tomas_Vogel_CV_Backend.pdf' },
         { label: 'Full Stack Software Engineer', path: '/Tomas_Vogel_CV_FullStack.pdf' },
         { label: 'BI / Data Analyst', path: '/Tomas_Vogel_CV_BI_Data_Analyst.pdf' },
@@ -440,27 +610,43 @@ export const profile: Record<Locale, Profile> = {
       ]
     },
     ui: {
+      navCases: 'Cases',
       navExperience: 'Experience',
       navSkills: 'Skills',
       navEducation: 'Education',
       navContact: 'Contact',
+      sectionCases: 'Deployment cases',
+      caseProblem: 'Customer problem',
+      caseDecision: 'Technical decision',
+      caseIntegration: 'Integration / Infra',
+      caseResult: 'Outcome',
       sectionExperience: 'Experience',
       sectionSkills: 'Technical skills',
-      sectionEducation: 'Education, certifications & clearances',
+      sectionEducation: 'Education, certifications & availability',
       sectionContact: 'Contact',
       highlightsLabel: 'At a glance',
       educationLabel: 'Education',
       certificationsLabel: 'Certifications',
-      clearancesLabel: 'Field & operational clearances',
+      clearancesLabel: 'Availability & operational clearances',
       present: 'Present',
       downloadCv: 'Download CV',
       copyEmail: 'Copy email',
       copied: 'Email copied',
       verifyCredential: 'View credential',
       languageLabel: 'Language',
-      footerNote: 'IT/OT · Critical infrastructure · Industrial telecommunications',
+      footerNote: 'FDE · Customer delivery · Python, TypeScript, SQL & APIs',
       cvMenuLabel: 'Choose a version',
-      cvPrimaryBadge: 'Primary'
+      cvPrimaryBadge: 'Primary',
+      githubLabel: 'GitHub track record',
+      githubCommits: 'Authored commits',
+      githubLines: 'Lines +/-',
+      githubRepos: 'Repositories',
+      githubYears: 'Years on GitHub',
+      githubPullRequests: 'Merged PRs',
+      githubLanguages: 'Languages (by your commit share)',
+      githubOther: 'Other',
+      githubSince: 'since',
+      githubNote: 'Includes own repos and collaborations · only your commits, lines and language share.'
     }
   }
 };
