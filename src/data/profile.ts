@@ -4,6 +4,7 @@ export interface Highlight {
   value: string;
   label: string;
   url?: string;
+  linkLabel?: string;
 }
 
 export interface ExperienceItem {
@@ -145,7 +146,12 @@ export const profile: Record<Locale, Profile> = {
     },
     highlights: [
       { value: '+5 años', label: 'Ingeniería end-to-end · discovery a producción' },
-      { value: '80+ entregas / 4.9★', label: 'Clientes internacionales · 60 reseñas · 60% recompra' },
+      {
+        value: '80+ entregas / 4.9★',
+        label: 'Clientes internacionales · 60% recompra',
+        url: 'https://www.fiverr.com/itomyv',
+        linkLabel: 'Ver perfil de Fiverr'
+      },
       { value: '+10 proyectos long term', label: 'Contratos de varios meses desarrollando parte del producto del cliente' },
       {
         value: 'Inglés C2',
@@ -407,7 +413,12 @@ export const profile: Record<Locale, Profile> = {
     },
     highlights: [
       { value: '+5 years', label: 'End-to-end engineering · discovery to production' },
-      { value: '80+ orders / 4.9★', label: 'International clients · 60 reviews · 60% repeat purchases' },
+      {
+        value: '80+ orders / 4.9★',
+        label: 'International clients · 60% repeat purchases',
+        url: 'https://www.fiverr.com/itomyv',
+        linkLabel: 'View Fiverr profile'
+      },
       { value: '+10 long-term projects', label: 'Multi-month engagements building part of the client’s product' },
       {
         value: 'C2 English',

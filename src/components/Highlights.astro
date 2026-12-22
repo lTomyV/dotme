@@ -57,7 +57,9 @@ const compact = (n?: number) => {
           <p class="highlight-label" data-i18n={`highlights.${i}.label`}>{item.label}</p>
           {item.url && (
             <a class="highlight-link" href={item.url} target="_blank" rel="noopener noreferrer">
-              <span data-i18n="ui.verifyCredential">{p.ui.verifyCredential}</span> ↗
+              <span data-i18n={item.linkLabel ? `highlights.${i}.linkLabel` : 'ui.verifyCredential'}>
+                {item.linkLabel ?? p.ui.verifyCredential}
+              </span>{' '}↗
             </a>
           )}
         </div>
