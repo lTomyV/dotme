@@ -1,0 +1,53 @@
+{
+  "generatedAt": "2026-12-22",
+  "login": "lTomyV",
+  "since": 2019,
+  "yearsActive": 7,
+  "repos": {
+    "total": 46,
+    "own": 35,
+    "collaborations": 11,
+    "analyzed": 51
+  },
+  "commits": 1677,
+  "linesAdded": 1948016,
+  "linesDeleted": 385149,
+  "languages": [
+    {
+      "name": "JavaScript",
+      "pct": 40
+    },
+    {
+      "name": "Python",
+      "pct": 30
+    },
+    {
+      "name": "Lua",
+      "pct": 15
+    },
+    {
+      "name": "TypeScript",
+      "pct": 7
+    },
+    {
+      "name": "CSS",
+      "pct": 4
+    },
+    {
+      "name": "HTML",
+      "pct": 2
+    },
+    {
+      "name": "Astro",
+      "pct": 2
+    }
+  ],
+  "stars": 4,
+  "followers": 1,
+  "pullRequests": 128,
+  "issues": 12,
+  "capped": {
+    "pullRequests": false,
+    "issues": false
+  }
+}
